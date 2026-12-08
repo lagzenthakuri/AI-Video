@@ -1,5 +1,7 @@
 # RAHAAR — "The Empty Panel"
 
+> **Production change (read first).** The plan below was written around a generated founder character. When production started, no image generator could be used: Codex's built-in image tool isn't available on this account, and the Higgsfield connector needs a permission that can't be granted in an unattended run. The style forbids code-drawn stand-in characters, so the film follows the style's "materials first" rule instead. The people are **Rahaar's own photos** (team, office, expo), printed as screentone. The founder's notebook became **the idea itself**: a light bulb drawn in ink and filled in coral. The service panels are ink diagrams drawn in code (props, not characters). The structure, timings, camera grammar and sound plan are unchanged. The prompts for the planned drawings are kept in `prompts/` for a later pass.
+
 Company introduction film for Rahaar (rahaar.com), Kathmandu. Manga Panels style (lemo-opuscar `manga-panels`).
 16:9 1920×1080 master and a 9:16 1080×1920 reel, 24 fps, English voice-over with burned-in subtitles.
 

@@ -263,9 +263,9 @@ function S3draw(t) {
     panel(t, duoP, tDuo, 'R', (x, y, w, h) => cover('duo', x, y, w, h, { fv: V ? .2 : .45, z: 1.05 }), { slam: 70 });
   });
   sfx(t, 'ドンッ', V ? W * .62 : W * .27, V ? H * .43 : H * .8, V ? 100 : 120, l5.t0 + .05, { seed: 21, rot: -.12 });
-  title(t, 't3', ['MEET RAHAAR.'], l5.t0 + .25, L('l07').t0 - .1, { seed: 41, size: V ? 110 : 110 });
-  title(t, 't3b', V ? ['CRAFTING STRUCTURAL', 'DIGITAL SOLUTIONS.'] : ['CRAFTING STRUCTURAL DIGITAL SOLUTIONS.'], L('l07').t0, C.S4 - .05, { seed: 43, size: V ? 76 : 80 });
-  if (!V && t > L('l07').t0 + .3) { const k = eo(seg(t, L('l07').t0 + .3, L('l07').t0 + .6)); X.fillStyle = ACC; X.fillRect(W * .2, TITLE_Y + 26, W * .6 * k, 10); }
+  title(t, 't3', ['MEET RAHAAR.'], l5.t0 + .25, wt('l06', 'businesses') - .05, { seed: 41, size: V ? 110 : 110 });
+  title(t, 't3b', V ? ['CRAFTING STRUCTURAL', 'DIGITAL SOLUTIONS.'] : ['CRAFTING STRUCTURAL DIGITAL SOLUTIONS.'], wt('l06', 'businesses'), C.S4 - .05, { seed: 43, size: V ? 76 : 80 });
+  if (!V && t > wt('l06', 'businesses') + 1.2) { const k = eo(seg(t, wt('l06', 'businesses') + 1.2, wt('l06', 'businesses') + 1.5)); X.fillStyle = ACC; X.fillRect(W * .2, TITLE_Y + 26, W * .6 * k, 10); }
 }
 ev(C.S3, 'freeze'); ev(S3.l5.t0 - .02, 'impact'); hit(S3.l5.t0, 34); ev(S3.l5.t0 + .25, 'kiin');
 ev(S3.tTeam - .08, 'ink'); ev(S3.tDuo - .08, 'ink'); hit(S3.tTeam, 8); hit(S3.tDuo, 8); ev(L('l07').t0, 'hit', { g: .6 });
@@ -429,22 +429,22 @@ const S5 = (() => {
   const PW = V ? W * .86 : W * .58, PH = PW * .58, g = 40;
   const P = WORK.map((w, i) => V ? Q(W / 2 - PW / 2, i * (PH + 190 + g), W / 2 + PW / 2, i * (PH + 190 + g) + PH + 190) : Q(i * (PW + g), 0, i * (PW + g) + PW, PH + 150, [i ? 10 : 0, 10, -10, i ? -10 : 0]));
   const t0 = C.S5, t1 = C.S6 - 1.9, per = (t1 - t0) / 4;
-  const T = WORK.map((w, i) => t0 + i * per);
+  const T = [0, 3.7, 6.7, 9.7].map(d => t0 + d * (t1 - t0) / 12.7);
   return { P, T, per, pull: t1 };
 })();
 function S5draw(t) {
   const { P, T, per, pull } = S5;
   const cs = P.map(p => ctr(p));
-  const i = clamp(Math.floor((t - C.S5) / per), 0, 3), lt = t - T[i];
+  let i = 0; for (let j = 0; j < 4; j++) if (t >= T[j]) i = j; const lt = t - T[i];
   const zi = V ? W * .92 / cs[0][2] : Math.min(W * .82 / cs[0][2], H * .66 / cs[0][3]);
   let cx = cs[i][0], cy = cs[i][1];
-  if (i < 3) { const k = eio(seg(lt, per - .6, per)); cx = lerp(cs[i][0], cs[i + 1][0], k); cy = lerp(cs[i][1], cs[i + 1][1], k); }
+  if (i < 3) { const k = eio(seg(t, T[i + 1] - .6, T[i + 1])); cx = lerp(cs[i][0], cs[i + 1][0], k); cy = lerp(cs[i][1], cs[i + 1][1], k); }
   const all = bbox(P.flat()), zAll = Math.min(W * .92 / (all[2] - all[0]), (V ? H * .58 : H * .62) / (all[3] - all[1]));
   const kp = eio(seg(t, pull, pull + 1.1));
   cx = lerp(cx, (all[0] + all[2]) / 2, kp); cy = lerp(cy, (all[1] + all[3]) / 2, kp);
   const z = 1 / lerp(1 / zi, 1 / zAll, kp);
   const sy = V ? H * .5 : H * .53, band = H * (V ? .17 : .175);
-  const showBand = t >= L('l15').t0 - .3;
+  const showBand = t >= L('l14').t0 + .7;
   X.save(); if (showBand) { X.beginPath(); X.rect(0, band, W, H); X.clip(); }
   cam(t, cx, cy - (sy - H / 2) / z, z, 0, () => {
     P.forEach((p, j) => panel(t, p, C.S5 + j * .12, j % 2 ? 'L' : 'R', (x, y, w, h, l) => {
@@ -454,15 +454,15 @@ function S5draw(t) {
       X.save(); X.beginPath(); X.rect(bx, by, sw, sh); X.clip(); cover(WORK[j].img, bx, by, sw, sh); X.restore(); X.strokeStyle = INK; X.lineWidth = 3; X.strokeRect(bx, by, sw, sh);
       const ty = by + sh + (V ? 70 : 72);
       X.fillStyle = ACC; X.fillRect(bx, ty - 50, 16, 64);
-      text(t, WORK[j].name, bx + 34, ty, V ? 58 : 56, C.S5 + .2, { f: 'Barlow', w: 800, rim: PAPER, rimW: 10, id: 'wn' + j });
-      if (V) text(t, WORK[j].line, bx + 34, ty + 52, 40, C.S5 + .3, { f: 'Serif', w: 900, id: 'wl' + j, noPop: true });
-      else text(t, WORK[j].line, bx + sw, ty, 38, C.S5 + .3, { f: 'Serif', w: 900, align: 'right', id: 'wl' + j, noPop: true });
+      text(t, WORK[j].name, bx + 34, ty, V ? 58 : 56, C.S5 + .05, { f: 'Barlow', w: 800, rim: PAPER, rimW: 10, id: 'wn' + j });
+      if (V) text(t, WORK[j].line, bx + 34, ty + 52, 40, C.S5 + .1, { f: 'Serif', w: 900, id: 'wl' + j, noPop: true });
+      else text(t, WORK[j].line, bx + sw, ty, 38, C.S5 + .1, { f: 'Serif', w: 900, align: 'right', id: 'wl' + j, noPop: true });
     }, { slam: 60 }));
   });
   X.restore();
-  if (showBand) { X.fillStyle = INK; X.fillRect(0, band - 3, W * eo(seg(t, L('l15').t0 - .3, L('l15').t0)), 6); }
-  title(t, 't5a', V ? ['BUILT TO SOLVE', 'REAL PROBLEMS.'] : ['BUILT TO SOLVE REAL PROBLEMS.'], L('l15').t0, L('l16').t0 - .05, { seed: 61, size: V ? 84 : 84 });
-  title(t, 't5b', V ? ['DESIGNED TO MOVE', 'BUSINESSES FORWARD.'] : ['DESIGNED TO MOVE BUSINESSES FORWARD.'], L('l16').t0, C.S6 - .05, { seed: 63, size: V ? 80 : 84 });
+  if (showBand) { X.fillStyle = INK; X.fillRect(0, band - 3, W * eo(seg(t, L('l14').t0 + .7, L('l14').t0 + 1)), 6); }
+  title(t, 't5a', V ? ['BUILT TO SOLVE', 'REAL PROBLEMS.'] : ['BUILT TO SOLVE REAL PROBLEMS.'], L('l14').t0 + 1.0, wt('l15', 'create') - .05, { seed: 61, size: V ? 84 : 84 });
+  title(t, 't5b', V ? ['DESIGNED TO MOVE', 'BUSINESSES FORWARD.'] : ['DESIGNED TO MOVE BUSINESSES FORWARD.'], wt('l15', 'create'), C.S6 - .05, { seed: 63, size: V ? 80 : 84 });
 }
 S5.T.forEach((s, j) => { ev(C.S5 + j * .12 - .08, 'ink', { g: .6 }); if (j) ev(s - .6, 'paper'); }); ev(S5.pull, 'paper', { g: 1.2 });
 
@@ -482,10 +482,10 @@ function S6draw(t) {
     }, { slam: 60 });
     panel(t, side, tSide, 'L', (x, y, w, h) => cover('desk', x, y, w, h, { fv: .45, z: lerp(1.05, 1.1, seg(t, tSide, C.S7)) }), { slam: 70 });
   });
-  words(t, 't6', ['THINK.', 'CREATE.', 'BUILD.', 'EVOLVE.'], [L('l17').t0 + .1, wt('l17', 'creativity'), wt('l18', 'build'), wt('l18', 'next') - .3], C.S7 - .05, V ? 84 : 96, { seed: 71 });
+  words(t, 't6', ['THINK.', 'CREATE.', 'BUILD.', 'EVOLVE.'], [L('l17').t0 + .1, wt('l17', 'creativity'), wt('l18', 'build'), wt('l18', 'exists')], C.S7 - .05, V ? 84 : 96, { seed: 71 });
 }
 ev(C.S6 - .08, 'ink'); ev(S6.tSide - .08, 'ink');
-[L('l17').t0 + .1, wt('l17', 'creativity'), wt('l18', 'build'), wt('l18', 'next') - .3].forEach(s => ev(s, 'click', { g: .7 }));
+[L('l17').t0 + .1, wt('l17', 'creativity'), wt('l18', 'build'), wt('l18', 'exists')].forEach(s => ev(s, 'click', { g: .7 }));
 
 // ════════ S7 · the empty panel again → the end card ════════
 const S7 = (() => {
@@ -504,7 +504,7 @@ function S7draw(t) {
       if (Math.floor(lt * 2.2) % 2 === 0 || lt < .3) star(x + w / 2, y + h * .48, Math.min(w, h) * .09, lt * .4, ACC, INK);
       text(t, 'YOUR IDEA', x + w / 2, y + h * .7, V ? 54 : 50, C.S7 + .4, { f: 'Barlow', w: 800, align: 'center', id: 'yi', ls: 6 });
     }, { dash: [26, 16], dashOff: -t * 40, slam: 0 });
-    title(t, 't7', V ? ["LET'S BUILD", "WHAT'S NEXT."] : ["LET'S BUILD WHAT'S NEXT."], L('l19').t0 + .2, tFill, { seed: 81, size: V ? 100 : 100 });
+    title(t, 't7', ['HAVE AN IDEA?'], C.S7 + .1, tFill, { seed: 81, size: V ? 110 : 110 });
     return;
   }
   // the panel fills and opens into the last page
