@@ -60,15 +60,19 @@ def pan_st(x, pan):
 
 
 fol = np.zeros((N, 2))
-lv, pn = activity(['pencil']); fol += pan_st(tooth_noise(700, 4200, 380, 0.9, 1) * hand(5, 2) * lv, pn * 0.55) * 0.28
-lv, pn = activity(['light']); fol += pan_st(tooth_noise(1400, 5200, 500, 0.9, 3) * hand(7, 4) * lv, pn * 0.55) * 0.11
-lv, pn = activity(['write']); fol += pan_st(tooth_noise(900, 4800, 450, 0.92, 5) * hand(10, 6, 1.6) * lv, pn * 0.55) * 0.27
-lv, pn = activity(['color']); fol += pan_st(tooth_noise(320, 2600, 220, 0.75, 7) * hand(13, 8, 2.0) * lv, pn * 0.55) * 0.23
-lv, pn = activity(['erase']); fol += pan_st(tooth_noise(250, 2200, 160, 0.8, 9) * hand(9, 10, 1.4) * lv, pn * 0.5) * 0.34   # rubber on paper
+scr = np.zeros((N, 2))   # the pencil, lettering, colouring and eraser scrape: kept soft and low (user note: too loud)
+lv, pn = activity(['pencil']); scr += pan_st(tooth_noise(700, 4200, 380, 0.9, 1) * hand(5, 2) * lv, pn * 0.55) * 0.28
+lv, pn = activity(['light']); scr += pan_st(tooth_noise(1400, 5200, 500, 0.9, 3) * hand(7, 4) * lv, pn * 0.55) * 0.11
+lv, pn = activity(['write']); scr += pan_st(tooth_noise(900, 4800, 450, 0.92, 5) * hand(10, 6, 1.6) * lv, pn * 0.55) * 0.27
+lv, pn = activity(['color']); scr += pan_st(tooth_noise(320, 2600, 220, 0.75, 7) * hand(13, 8, 2.0) * lv, pn * 0.55) * 0.23
+lv, pn = activity(['erase']); scr += pan_st(tooth_noise(250, 2200, 160, 0.8, 9) * hand(9, 10, 1.4) * lv, pn * 0.5) * 0.34   # rubber on paper
+SCRAPE_GAIN = 0.3        # about -10 dB from the first cut
+scr = np.stack([lp(scr[:, c], 2400, 2) for c in (0, 1)], 1) * SCRAPE_GAIN   # take the hiss off the top
+fol += scr
 for e in EV:
     t, d, p = e['t'], e['d'], e.get('pan', 0)
     if e['type'] == 'tap':
-        add(fol, hp(click(pitch=0.7 + rng.random() * 0.25, v=1.0), 1800) * 0.035, t, 1.0, p * 0.5)
+        add(fol, hp(click(pitch=0.7 + rng.random() * 0.25, v=1.0), 1800) * 0.012, t, 1.0, p * 0.5)
     elif e['type'] in ('gesture', 'punch'):
         n = int(d * SR); x = lp(hp(rng.standard_normal(n), 150), 1300, 2)
         u = np.linspace(0, 1, n); env = np.sin(np.pi * u) ** 1.5

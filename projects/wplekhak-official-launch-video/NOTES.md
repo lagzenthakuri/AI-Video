@@ -10,3 +10,4 @@
   - Music follows the brief's arc (quiet opening → build-up → resolving reveal) but in the style's acoustic palette (nylon guitar, double bass, shaker, vibraphone, kalimba) instead of electronic.
 - No WPLekhak logo file was supplied: the brand is hand-lettered in Caveat. Swap in the real logo if wanted.
 - Subtitles: narration is nearly continuous, so cues follow the voice; a few cues are held for the length of their speech plus ~0.3 s rather than the style's +0.6 s.
+- Revision 1: the end card no longer shows "Powered by Rahaar." (removed at the user's request). The pencil and eraser foley is about 10 dB lower and low-passed at 2.4 kHz (`SCRAPE_GAIN` in mix.py).

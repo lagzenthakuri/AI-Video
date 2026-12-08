@@ -6,7 +6,12 @@
 - 15–23 s: everything is rubbed out and the music stops. The laptop screen turns dark navy, "WPLekhak" appears in light letters with a blue glow, and "AI content automation for modern websites." is written underneath.
 - 23–39 s: a hand-drawn version of the app goes through topic → tone and word count → website → Generate. It then shows an article with H1/H2 headings, the Download / Publish / Schedule buttons, and IDEA → ARTICLE → PUBLISH.
 - 39–49 s: four user cards (blogger, SEO pro, agency, business owner) and a calendar filling with scheduled posts. The texts "ONE PLATFORM.", "MULTIPLE WEBSITES." and "CONTENT AT SCALE." are on the page.
-- 49–60 s: the whole page is seen once. The camera goes back to the first laptop, whose blog is now full and in colour, and the owner smiles. The end card follows: WPLEKHAK, "Your AI-powered content engine.", "WRITE SMARTER. PUBLISH FASTER. GROW.", a START FREE button, wplekhak.com and "Powered by Rahaar."
+- 49–60 s: the whole page is seen once. The camera goes back to the first laptop, whose blog is now full and in colour, and the owner smiles. The end card follows: WPLEKHAK, "Your AI-powered content engine.", "WRITE SMARTER. PUBLISH FASTER. GROW.", a START FREE button and wplekhak.com.
+
+**Revision 1 (your notes):**
+- The sketching sounds are now about 10 dB quieter, with the high hiss filtered out. That covers pencil, lettering, colouring, eraser and the tiny pen taps. The voice, music and clock are unchanged, and the overall loudness is still −14.1 LUFS.
+- "Powered by Rahaar." is removed from the end card.
+- Only the last 10 seconds of picture were re-rendered. I checked the join at 50 s, the end card, the length (60.0 s) and for black frames (none).
 
 **Other files:** `poster.jpg` (the end card), `subtitles_en.srt` (subtitles are also burned into the video), `TREATMENT.md`, `CREDITS`, `NOTES.md` and `build.sh`. Run `sh build.sh` to rebuild everything; it expects the lemo-opuscar library at `/home/lagzen/lemo-opuscar`, or wherever `LIB=` points. The source is `index.html` (picture), `mix.py` (sound) and `tools/`.
 

@@ -2,8 +2,7 @@ WPLekhak — Official Launch Video (vertical reel, 1080×1920, 60 s)
 Format: "Tablet Sketch Explainer" style (lemo-opuscar library, style ipad-sketch); engine code adapted from the style's demo.
 
 No stock footage, no AI-generated images, no outside pictures: paper, pencil lines, colour blocks, stylus, the app
-sketches and every object are drawn by the code in this folder (index.html). The WPLekhak name, wplekhak.com and
-"Powered by Rahaar" come from the client's brief; the name is hand-lettered (no logo file was supplied).
+sketches and every object are drawn by the code in this folder (index.html). The WPLekhak name and wplekhak.com come from the client's brief; the name is hand-lettered (no logo file was supplied).
 
 FONTS (SIL Open Font License 1.1; licence text in fonts/OFL-caveat.txt)
 - Caveat — The Caveat Project Authors — https://github.com/googlefonts/caveat
