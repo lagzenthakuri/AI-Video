@@ -101,7 +101,7 @@ function listProjects() {
   return fs.readdirSync(PROJECTS).filter(n => fs.statSync(path.join(PROJECTS, n)).isDirectory()).map(slug => {
     const dir = path.join(PROJECTS, slug), job = readJSON(jobFile(slug), null);
     const files = fs.readdirSync(dir);
-    const videos = files.filter(f => /\.mp4$/i.test(f)).map(f => ({ name: f, url: `/media/projects/${slug}/${encodeURIComponent(f)}`, size: fs.statSync(path.join(dir, f)).size }));
+    const videos = files.filter(f => /\.mp4$/i.test(f) && !/\.part\./.test(f)).map(f => ({ name: f, url: `/media/projects/${slug}/${encodeURIComponent(f)}`, size: fs.statSync(path.join(dir, f)).size }));
     const poster = files.find(f => /^poster.*\.(jpg|png)$/i.test(f));
     let status = job ? job.status : (videos.length ? 'done' : 'empty');
     if (job && (job.status === 'running' || job.status === 'starting') && !isAlive(job.pid)) status = 'stopped';
