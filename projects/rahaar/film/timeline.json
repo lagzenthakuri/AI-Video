@@ -1,0 +1,297 @@
+{
+ "dur": 112.52,
+ "bpm": 150,
+ "lines": [
+  {
+   "id": "l01",
+   "t0": 1.3,
+   "t1": 3.351,
+   "text": "Every great business starts with an idea."
+  },
+  {
+   "id": "l02",
+   "t0": 3.701,
+   "t1": 8.812,
+   "text": "But an idea alone doesn't build a brand, reach customers or create something that lasts."
+  },
+  {
+   "id": "l03",
+   "t0": 9.362,
+   "t1": 16.556,
+   "text": "To grow in a digital world, you need the right technology, the right strategy, a strong identity and systems you can trust."
+  },
+  {
+   "id": "l04",
+   "t0": 16.856,
+   "t1": 19.517,
+   "text": "But bringing everything together isn't always easy."
+  },
+  {
+   "id": "l05",
+   "t0": 20.867,
+   "t1": 22.436,
+   "text": "That's where Rahaar comes in."
+  },
+  {
+   "id": "l06",
+   "t0": 22.886,
+   "t1": 30.132,
+   "text": "We are a technology and digital solutions company helping businesses turn ideas into meaningful digital experiences."
+  },
+  {
+   "id": "l07",
+   "t0": 30.482,
+   "t1": 33.502,
+   "text": "From strategy to execution, we build for what's next."
+  },
+  {
+   "id": "l08",
+   "t0": 34.252,
+   "t1": 40.632,
+   "text": "We help brands get noticed through digital marketing, strategic campaigns and performance-driven advertising."
+  },
+  {
+   "id": "l09",
+   "t0": 41.182,
+   "t1": 46.658,
+   "text": "We improve your online visibility through SEO, helping the right people discover your business."
+  },
+  {
+   "id": "l10",
+   "t0": 47.208,
+   "t1": 54.806,
+   "text": "We design and develop websites, web applications and mobile solutions that bring your business operations and ideas to life."
+  },
+  {
+   "id": "l11",
+   "t0": 55.356,
+   "t1": 63.673,
+   "text": "We help protect your digital infrastructure through cybersecurity assessments and penetration testing, identifying weaknesses before attackers do."
+  },
+  {
+   "id": "l12",
+   "t0": 64.223,
+   "t1": 71.145,
+   "text": "We create memorable brand identities, graphics and digital experiences that give your business a distinctive presence."
+  },
+  {
+   "id": "l13",
+   "t0": 71.695,
+   "t1": 77.888,
+   "text": "And we turn ambitious ideas into real digital products, from the first concept to development and launch."
+  },
+  {
+   "id": "l14",
+   "t0": 78.688,
+   "t1": 82.633,
+   "text": "Because we believe digital solutions should do more than simply look good."
+  },
+  {
+   "id": "l15",
+   "t0": 82.983,
+   "t1": 88.642,
+   "text": "They should solve real problems, create meaningful experiences and help businesses move forward."
+  },
+  {
+   "id": "l16",
+   "t0": 88.992,
+   "t1": 92.434,
+   "text": "Every project is an opportunity to build something that matters."
+  },
+  {
+   "id": "l17",
+   "t0": 93.184,
+   "t1": 97.183,
+   "text": "At Rahaar, we bring technology, creativity and strategy together."
+  },
+  {
+   "id": "l18",
+   "t0": 97.583,
+   "t1": 100.968,
+   "text": "We don't just build what exists. We work to build what comes next."
+  },
+  {
+   "id": "l19",
+   "t0": 101.868,
+   "t1": 104.094,
+   "text": "Have an idea? Let's build it together."
+  },
+  {
+   "id": "l20",
+   "t0": 104.794,
+   "t1": 107.924,
+   "text": "Rahaar. Crafting structural digital solutions."
+  }
+ ],
+ "cut": {
+  "S1": 0.0,
+  "S2": 8.912,
+  "S3": 19.617,
+  "S4": 33.802,
+  "S5": 78.238,
+  "S6": 92.734,
+  "S7": 101.418,
+  "END": 112.52
+ },
+ "first_line": {
+  "S1": 0.0,
+  "S2": 9.362,
+  "S3": 20.867,
+  "S4": 34.252,
+  "S5": 78.688,
+  "S6": 93.184,
+  "S7": 101.868
+ },
+ "cues": [
+  {
+   "t0": 1.3,
+   "t1": 3.651,
+   "text": "Every great business starts with an idea."
+  },
+  {
+   "t0": 3.701,
+   "t1": 6.081,
+   "text": "But an idea alone doesn't build a brand,"
+  },
+  {
+   "t0": 6.101,
+   "t1": 9.162,
+   "text": "reach customers or create something that lasts."
+  },
+  {
+   "t0": 9.362,
+   "t1": 12.722,
+   "text": "To grow in a digital world, you need the right technology,"
+  },
+  {
+   "t0": 12.742,
+   "t1": 16.806,
+   "text": "the right strategy, a strong identity and systems you can trust."
+  },
+  {
+   "t0": 16.856,
+   "t1": 19.867,
+   "text": "But bringing everything together isn't always easy."
+  },
+  {
+   "t0": 20.867,
+   "t1": 22.786,
+   "text": "That's where Rahaar comes in."
+  },
+  {
+   "t0": 22.886,
+   "t1": 26.046,
+   "text": "We are a technology and digital solutions company helping"
+  },
+  {
+   "t0": 26.066,
+   "t1": 30.432,
+   "text": "businesses turn ideas into meaningful digital experiences."
+  },
+  {
+   "t0": 30.482,
+   "t1": 33.852,
+   "text": "From strategy to execution, we build for what's next."
+  },
+  {
+   "t0": 34.252,
+   "t1": 37.112,
+   "text": "We help brands get noticed through digital marketing,"
+  },
+  {
+   "t0": 37.132,
+   "t1": 40.982,
+   "text": "strategic campaigns and performance-driven advertising."
+  },
+  {
+   "t0": 41.182,
+   "t1": 44.202,
+   "text": "We improve your online visibility through SEO,"
+  },
+  {
+   "t0": 44.222,
+   "t1": 47.008,
+   "text": "helping the right people discover your business."
+  },
+  {
+   "t0": 47.208,
+   "t1": 50.748,
+   "text": "We design and develop websites, web applications and mobile"
+  },
+  {
+   "t0": 50.768,
+   "t1": 55.156,
+   "text": "solutions that bring your business operations and ideas to life."
+  },
+  {
+   "t0": 55.356,
+   "t1": 59.116,
+   "text": "We help protect your digital infrastructure through cybersecurity assessments"
+  },
+  {
+   "t0": 59.136,
+   "t1": 64.023,
+   "text": "and penetration testing, identifying weaknesses before attackers do."
+  },
+  {
+   "t0": 64.223,
+   "t1": 66.223,
+   "text": "We create memorable brand identities,"
+  },
+  {
+   "t0": 66.243,
+   "t1": 71.495,
+   "text": "graphics and digital experiences that give your business a distinctive presence."
+  },
+  {
+   "t0": 71.695,
+   "t1": 74.755,
+   "text": "And we turn ambitious ideas into real digital products,"
+  },
+  {
+   "t0": 74.775,
+   "t1": 78.238,
+   "text": "from the first concept to development and launch."
+  },
+  {
+   "t0": 78.688,
+   "t1": 82.933,
+   "text": "Because we believe digital solutions should do more than simply look good."
+  },
+  {
+   "t0": 82.983,
+   "t1": 84.883,
+   "text": "They should solve real problems,"
+  },
+  {
+   "t0": 84.903,
+   "t1": 88.942,
+   "text": "create meaningful experiences and help businesses move forward."
+  },
+  {
+   "t0": 88.992,
+   "t1": 92.784,
+   "text": "Every project is an opportunity to build something that matters."
+  },
+  {
+   "t0": 93.184,
+   "t1": 97.533,
+   "text": "At Rahaar, we bring technology, creativity and strategy together."
+  },
+  {
+   "t0": 97.583,
+   "t1": 101.318,
+   "text": "We don't just build what exists. We work to build what comes next."
+  },
+  {
+   "t0": 101.868,
+   "t1": 104.444,
+   "text": "Have an idea? Let's build it together."
+  },
+  {
+   "t0": 104.794,
+   "t1": 108.274,
+   "text": "Rahaar. Crafting structural digital solutions."
+  }
+ ]
+}

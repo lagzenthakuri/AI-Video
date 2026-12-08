@@ -1,0 +1,4 @@
+#!/bin/sh
+# Wrapper: run the real Codex CLI with connectors/plugins off, so it uses its built-in image_gen tool.
+if [ "$1" = "exec" ]; then shift; exec "/home/lagzen/.local/bin/codex" exec --disable apps --disable plugins "$@"; fi
+exec "/home/lagzen/.local/bin/codex" "$@"
