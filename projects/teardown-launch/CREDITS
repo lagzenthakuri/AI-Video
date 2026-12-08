@@ -1,0 +1,17 @@
+Teardown AI — "One Link" (launch film, 16:9 and 9:16)
+
+Product      Teardown AI by Rahaar (teardown.rahaar.com). The Teardown mark is redrawn in the film's print style.
+             The example report is the real public report for koanepal.com (KOA), used with the owner's approval, as in the
+             earlier Teardown explainer. "stripe.com" and "yournextclient.com" are only typed as example links.
+Artwork      Researcher, ten agents, tabs, report, icons and backgrounds drawn procedurally in code (engine/, film.js).
+             No generated images. Drawing engine: lemo-opuscar "Mid-century Cartoon" style (engine forked into engine/).
+Music        Original score, generated in code (audio.py), played on samples:
+             Drums: "MuldjordKit" by Lars Muldjord (drumgizmo.org), FreePats version, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+             Samples (CC0): Karoryfer Samples / sfzinstruments, VS Chamber Orchestra: Community Edition and Versilian Community Sample Library (Versilian Studios)
+Sound FX     Synthesized in code (audio.py + lemo-opuscar core/audio/sfx.py). No recorded samples.
+Voice        Kokoro-82M TTS (kokoro-onnx), Apache-2.0, voice am_michael, speed 1.08.
+Fonts        Oleo Script (Soytutype), Alfa Slab One (JM Solé), Jost (indestructible type*), SIL Open Font License 1.1, licences in fonts/.
+Style        Grammar learned from 1950s limited animation, classroom films and appliance manuals. No character, design, lettering or music reproduced.
+
+When posting, put this line in the caption/description (CC BY 4.0 attribution for the drums):
+Music: original, played on CC0 samples and the "MuldjordKit" drums by Lars Muldjord (CC BY 4.0).

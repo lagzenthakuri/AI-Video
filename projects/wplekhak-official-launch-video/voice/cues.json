@@ -1,0 +1,190 @@
+{
+ "start": {
+  "v01": 0.45,
+  "v02": 2.35,
+  "v03": 7.35,
+  "v04": 11.2,
+  "v05": 17.0,
+  "v06": 21.0,
+  "v07": 23.25,
+  "v08": 26.85,
+  "v09": 32.05,
+  "v10": 35.3,
+  "v11": 39.05,
+  "v12": 44.95,
+  "v13": 49.8,
+  "v14": 52.2,
+  "v15": 56.55
+ },
+ "dur": {
+  "v01": 1.483,
+  "v02": 4.541,
+  "v03": 3.433,
+  "v04": 4.113,
+  "v05": 3.431,
+  "v06": 1.627,
+  "v07": 3.113,
+  "v08": 4.726,
+  "v09": 2.773,
+  "v10": 3.212,
+  "v11": 5.383,
+  "v12": 4.241,
+  "v13": 1.99,
+  "v14": 3.914,
+  "v15": 1.186
+ },
+ "cues": [
+  {
+   "id": "v01",
+   "t0": 0.10000000000000003,
+   "t1": 2.2464999999999997,
+   "en": "Your website needs content.",
+   "spoken": 1.483,
+   "need": 2.083
+  },
+  {
+   "id": "v02a",
+   "t0": 2.2864999999999998,
+   "t1": 3.9200000000000004,
+   "en": "But you have a business to run,",
+   "spoken": 1.64,
+   "need": 1.94
+  },
+  {
+   "id": "v02b",
+   "t0": 3.9600000000000004,
+   "t1": 7.2255,
+   "en": "clients to serve, and a hundred\nother things to do.",
+   "spoken": 2.9010000000000007,
+   "need": 3.2010000000000005
+  },
+  {
+   "id": "v03",
+   "t0": 7.265499999999999,
+   "t1": 11.096499999999999,
+   "en": "Research. Writing. Editing.\nSEO. Publishing.",
+   "spoken": 3.433,
+   "need": 4.0329999999999995
+  },
+  {
+   "id": "v04a",
+   "t0": 11.136499999999998,
+   "t1": 13.229999999999999,
+   "en": "One article can take hours.",
+   "spoken": 2.1,
+   "need": 2.4
+  },
+  {
+   "id": "v04b",
+   "t0": 13.269999999999998,
+   "t1": 15.912999999999998,
+   "en": "Now imagine doing that\nconsistently.",
+   "spoken": 2.0130000000000003,
+   "need": 2.313
+  },
+  {
+   "id": "v05",
+   "t0": 16.65,
+   "t1": 20.8205,
+   "en": "What if creating website content\ndidn’t have to be this difficult?",
+   "spoken": 3.431,
+   "need": 4.031
+  },
+  {
+   "id": "v06",
+   "t0": 20.8605,
+   "t1": 23.043499999999998,
+   "en": "Meet WPLekhak.",
+   "spoken": 1.627,
+   "need": 2.227
+  },
+  {
+   "id": "v07",
+   "t0": 23.083499999999997,
+   "t1": 26.7115,
+   "en": "Choose your topic. Set your tone.\nSelect your website.",
+   "spoken": 3.113,
+   "need": 3.713
+  },
+  {
+   "id": "v08a",
+   "t0": 26.7515,
+   "t1": 29.580000000000002,
+   "en": "Let AI turn your ideas\ninto structured,",
+   "spoken": 2.8,
+   "need": 3.0999999999999996
+  },
+  {
+   "id": "v08b",
+   "t0": 29.62,
+   "t1": 31.918,
+   "en": "SEO-focused articles\nin minutes.",
+   "spoken": 1.9260000000000002,
+   "need": 2.226
+  },
+  {
+   "id": "v09",
+   "t0": 31.958,
+   "t1": 35.16649999999999,
+   "en": "Then download, publish,\nor schedule your content.",
+   "spoken": 2.773,
+   "need": 3.373
+  },
+  {
+   "id": "v10",
+   "t0": 35.2065,
+   "t1": 38.885999999999996,
+   "en": "One workflow. Less manual work.\nMore consistency.",
+   "spoken": 3.212,
+   "need": 3.8120000000000003
+  },
+  {
+   "id": "v11a",
+   "t0": 38.926,
+   "t1": 41.68,
+   "en": "Whether you’re a blogger,\nan SEO professional,",
+   "spoken": 2.7,
+   "need": 3.0
+  },
+  {
+   "id": "v11b",
+   "t0": 41.720000000000006,
+   "t1": 44.7965,
+   "en": "a digital marketing agency,\nor a business owner…",
+   "spoken": 2.683,
+   "need": 2.9829999999999997
+  },
+  {
+   "id": "v12",
+   "t0": 44.83650000000001,
+   "t1": 49.6005,
+   "en": "WPLekhak helps you scale\nyour content without\nscaling your workload.",
+   "spoken": 4.241,
+   "need": 4.840999999999999
+  },
+  {
+   "id": "v13",
+   "t0": 49.6405,
+   "t1": 52.1,
+   "en": "Stop letting your website\ngo silent.",
+   "spoken": 1.99,
+   "need": 2.59
+  },
+  {
+   "id": "v14",
+   "t0": 52.14000000000001,
+   "t1": 56.437,
+   "en": "Write smarter. Publish faster.\nGrow with WPLekhak.",
+   "spoken": 3.914,
+   "need": 4.514
+  },
+  {
+   "id": "v15",
+   "t0": 56.477000000000004,
+   "t1": 59.2,
+   "en": "Start creating today.",
+   "spoken": 1.186,
+   "need": 1.786
+  }
+ ]
+}

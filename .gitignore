@@ -1,0 +1,46 @@
+# --- Large / generated media (rebuild with each project's build.sh) ---
+*.mp4
+*.mov
+*.webm
+*.wav
+*.mp3
+*.m4a
+*.aac
+*.flac
+out/
+stills/
+seg/
+frames/
+
+# Fonts are downloaded by the build (tools/fonts.sh); not redistributed here
+fonts/
+
+# Old projects, kept locally as .tar.gz
+archive/
+
+# Studio runtime state
+# GitHub repos cloned as formats; added-sources list and server log; per-job logs and Claude session ids
+studio/formats/
+studio/data/
+projects/*/.studio/
+
+# Tooling
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+.transcode-cache/
+*.log
+
+# Secrets and local settings
+.env
+.env.*
+*.pem
+*.key
+.claude/settings.local.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
