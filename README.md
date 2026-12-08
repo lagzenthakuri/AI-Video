@@ -18,8 +18,6 @@ A local web app for making short videos with Claude Code. Pick a visual format, 
 - tokens used and the estimated cost at API prices, updated live
 - the full activity log
 
-![A job in progress](docs/screenshots/3-generating.png)
-
 **4. Watch, download, revise.** Finished videos play in the page with download links. Write what should change and press **Revise video**: Claude continues the same session and rebuilds. If a job is interrupted (the machine runs out of memory, the computer restarts), **Continue job** picks it up where it stopped.
 
 ![Finished project](docs/screenshots/5-project-done.png)
@@ -68,3 +66,13 @@ sh projects/teardown-launch/build.sh
 - **Jobs run shell commands.** Each job runs Claude Code with permission to run shell commands (Bash) so it can render. It works inside its project folder, and the studio only listens on 127.0.0.1. Remove `Bash` from `allowedTools` in `studio/config.json` to stop jobs running commands, but they can't render without it.
 - **Each video uses real model time.** A 60-second film typically takes 20–60 minutes and a few dollars of usage at API prices. The live cost panel shows the running total.
 - **Rendering uses a lot of memory.** On a machine with 8 GB of RAM, close other heavy apps while a job renders.
+
+## Contributing
+
+Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) to get started, and follow the [Code of Conduct](CODE_OF_CONDUCT.md). To report a security problem, see [SECURITY.md](SECURITY.md).
+
+## License
+
+AI-Video Studio is released under the [MIT License](LICENSE). Some example-project code is adapted from [lemo-opuscar](https://github.com/lemomo-ai/lemo-opuscar) (MIT), and the fonts, voices and music used by the examples keep their own licences. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and each project's `CREDITS`.
+
+This project is independent: it is not made or endorsed by Anthropic or by LemoLab (lemo-opuscar). "Claude" and "Claude Code" are Anthropic's trademarks.
