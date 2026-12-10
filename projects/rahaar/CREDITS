@@ -1,0 +1,28 @@
+RAHAAR — company introduction film (Manga Panels style) — credits and licences
+
+Client material (owned by Rahaar, used as supplied in the rahaar.com site repository)
+- Rahaar R logo (public/rahaar_logo.png), set flat in brand coral #FF755E
+- Photos: public/hero-team.webp, public/gallery/office-1, -2, -4, -7.webp, re-printed as screentone
+- Project screens: public/assets/kripawebsite.png (Kripa Therapy), secyourflow.png (SecYourFlow),
+  flagforge.png (FlagForge), thaun.png (Thaun), re-printed as screentone
+  The screens show the work of Rahaar's clients/products; confirm each client is happy to be shown.
+
+Voice
+- Narration: Kokoro TTS (kokoro-onnx, model kokoro-v1.0, voice am_michael), Apache-2.0
+  https://github.com/thewh1teagle/kokoro-onnx · https://huggingface.co/hexgrad/Kokoro-82M
+- Voice check: faster-whisper (MIT), model base.en
+
+Music and sound
+- Score and all sound effects synthesised in code (mix.py, numpy/scipy); no samples, no third-party recordings.
+
+Fonts (all SIL Open Font License 1.1, via Google Fonts)
+- Noto Serif (900), Noto Sans (900): Google
+- Dela Gothic One: artakana
+- Barlow Condensed (800 italic, 600): Jeremy Tribby
+
+Tools
+- lemo-opuscar style library ("Manga Panels" style, engine kit.js and screentone prep.py adapted), see its LICENSE
+- Rendering: headless Chromium (Playwright), ffmpeg
+
+Images from an image generator: none. Every drawing in the film is either code (ink diagrams, panels,
+screentone, lettering) or Rahaar's own material re-printed as screentone.
