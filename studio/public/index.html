@@ -48,7 +48,7 @@ textarea.t{min-height:180px;resize:vertical;line-height:1.45}
 .pitem .pt{width:96px;aspect-ratio:16/9;border-radius:7px;background:#E6DCCB center/cover;flex-shrink:0}
 .pitem b{display:block;font-size:14px;line-height:1.3}.pitem small{color:var(--soft);font-size:12px}
 .st{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:1px 7px;text-transform:uppercase;letter-spacing:.04em}
-.st.running,.st.starting{background:#FDF1DC;color:#9a5b05}.st.done{background:#E3F3E8;color:#1f7a3d}.st.failed,.st.stopped{background:#FDE8E4;color:#b42318}.st.cancelled,.st.empty{background:#EFE6D6;color:var(--soft)}
+.st.running,.st.starting,.st.preparing{background:#FDF1DC;color:#9a5b05}.st.done{background:#E3F3E8;color:#1f7a3d}.st.failed,.st.stopped{background:#FDE8E4;color:#b42318}.st.cancelled,.st.empty{background:#EFE6D6;color:var(--soft)}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
 .vids{display:flex;gap:14px;flex-wrap:wrap;margin:12px 0}.vids figure{margin:0}.vids video{max-height:440px;max-width:100%;border-radius:10px;background:#000;display:block}
 .vids figcaption{font-size:12px;color:var(--soft);margin-top:4px;display:flex;gap:10px}
@@ -64,13 +64,28 @@ textarea.t{min-height:180px;resize:vertical;line-height:1.45}
 .cost{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.cost div{background:#FBF6EC;border:1px solid var(--line);border-radius:10px;padding:8px 10px}.cost b{display:block;font-size:18px}.cost small{color:var(--soft);font-size:11.5px}
 .cost .big{grid-column:span 3;background:var(--ink);color:#fff;border-color:var(--ink)}.cost .big small{color:#cfc5ba}
 details.br{margin-top:10px;font-size:13px}details.br pre{white-space:pre-wrap;background:#FBF6EC;border-radius:8px;padding:10px;max-height:200px;overflow:auto;font-size:12px}
+.drop{border:2px dashed var(--line);border-radius:12px;padding:14px;text-align:center;color:var(--soft);font-size:13px;cursor:pointer;background:#fff}.drop.on{border-color:var(--acc);color:var(--ink)}
+.or{display:flex;align-items:center;gap:10px;color:var(--soft);font-size:12px;margin:8px 0}.or:before,.or:after{content:'';flex:1;border-top:1px solid var(--line)}
+.steps{margin:10px 0 0;padding-left:18px;color:var(--soft);font-size:13px}
+.vpick{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.vpick select{flex:1;min-width:220px}.vpick audio{height:34px;width:100%;margin-top:6px}
+.vnote{font-size:12px;color:var(--soft);margin-top:4px}
+.card{position:relative}.mixb{position:absolute;right:8px;top:8px;z-index:2;border:0;border-radius:99px;padding:4px 10px;font-size:12px;font-weight:700;cursor:pointer;background:rgba(255,251,243,.94);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.mixb.on{background:var(--acc);color:#fff}.card.inmix{outline:3px solid var(--teal)}
+.tray{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:8;background:var(--ink);color:#fff;border-radius:14px;padding:10px 12px 10px 16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;max-width:min(1100px,94vw);box-shadow:0 14px 40px -10px rgba(0,0,0,.5)}
+.tray .m{background:rgba(255,255,255,.13);border-radius:99px;padding:3px 6px 3px 11px;font-size:13px;display:flex;gap:6px;align-items:center}.tray .m button{border:0;background:none;color:#fff;cursor:pointer;font-size:15px;line-height:1}
+.mixlist{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.mixlist span{background:#E4F1EF;color:#1d5e59;border-radius:8px;padding:3px 9px;font-size:13px;font-weight:600}
+.gen{background:#FFF4E5;border:1px solid #F0D2A8;border-radius:10px;padding:10px 12px;margin-top:12px;font-size:13px}
+.scr{white-space:pre-wrap;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;font:14px/1.6 system-ui,sans-serif;max-height:70vh;overflow:auto}
+.sform textarea.t{min-height:90px}.toast{position:fixed;top:70px;left:50%;transform:translateX(-50%);background:var(--teal);color:#fff;padding:10px 16px;border-radius:10px;z-index:30;font-weight:600}
+.thumb.tall{background-size:contain;background-color:#221D1A}.drawer img.hero.tall{max-height:440px;width:auto;margin:0 auto;background:#221D1A}
 @media(max-width:1100px){.now{grid-template-columns:1fr}}
 @media(max-width:900px){.plist{grid-template-columns:1fr}}
 </style></head><body>
 <header>
  <div class="logo"><i></i>AI-Video Studio</div>
- <nav><button id="tabF" class="on">Formats</button><button id="tabP">Projects<span class="pill" id="runN" hidden></span></button></nav>
+ <nav><button id="tabF" class="on">Formats</button><button id="tabS">Script writer</button><button id="tabP">Projects<span class="pill" id="runN" hidden></span></button></nav>
  <div class="sp"></div>
+ <button class="btn acc" id="openClone">⧉ Clone a video</button>
  <button class="btn ghost" id="openAdd">+ Add format from GitHub</button>
 </header>
 <main>
@@ -79,17 +94,39 @@ details.br{margin-top:10px;font-size:13px}details.br pre{white-space:pre-wrap;ba
   <div class="chips" id="cats"></div>
   <div class="grid" id="grid"></div>
  </section>
+ <section id="vS" hidden>
+  <div class="plist">
+   <div>
+    <div class="panel sform"><h3 style="margin:0 0 4px">Write a script from references</h3>
+     <p style="color:var(--soft);font-size:13px;margin:0">Paste videos whose script you like. Claude transcribes them, works out their recipe and writes an original script about your topic in that style. Script only, no video.</p>
+     <label class="f">Style</label><div class="vpick"><select class="t" id="sSt"><option value="">New references: paste links below</option></select><button type="button" class="btn ghost sm" id="sStDel" hidden title="Delete this saved style">Delete</button></div>
+     <div class="vnote" id="sStN"></div>
+     <div id="sRBox"><label class="f">Reference videos <span style="font-weight:400;color:var(--soft)">(1–5 links, any separator)</span></label><textarea class="t" id="sR" placeholder="https://www.instagram.com/reel/…&#10;https://youtube.com/shorts/…"></textarea></div>
+     <label class="f">What is your video about? <span style="font-weight:400;color:var(--soft)">(optional)</span></label><textarea class="t" id="sT" placeholder="Topic, facts, offer, names, call to action. e.g. Our momo shop in Baneshwor, open till 10 pm, 20% off for students.&#10;Leave empty for a new episode of the same concept as your references."></textarea>
+     <div class="row"><div><label class="f">Language</label><input class="t" id="sL" value="Nepali"></div><div><label class="f">Length</label><select class="t" id="sD"><option value="match" selected>Same as references</option><option>15</option><option>30</option><option>45</option><option>60</option><option>90</option></select></div></div>
+     <label class="f">Tone / notes (optional)</label><input class="t" id="sN" placeholder="funny, Gen Z, no English words, mention Instagram handle…">
+     <div id="sTierBox"></div>
+     <button class="btn acc" id="sGo" style="margin-top:12px">Write script</button><div class="err" id="sE"></div>
+    </div>
+    <h3 style="margin:18px 0 8px">Your scripts</h3><div id="slist"></div>
+   </div>
+   <div id="sdet"><div class="empty">Your scripts appear here. Downloading and transcribing takes a few minutes per reference; writing takes 2 to 5 more.</div></div>
+  </div>
+ </section>
  <section id="vP" hidden>
   <div class="plist"><div id="plist"></div><div id="pdet"><div class="empty">Pick a project on the left, or make one from the Formats tab.</div></div></div>
  </section>
 </main>
 
+<div class="tray" id="tray" hidden></div>
 <aside class="drawer" id="drawer"><button class="x" id="dx">×</button><div class="in" id="din"></div></aside>
 
 <div class="modal" id="addM"><div class="box"><button class="x" id="ax">×</button>
  <h2 style="margin-top:0">Add a format from GitHub</h2>
  <p style="color:var(--soft);margin-top:0">Paste any public video repo or template. A repo with <code>styles/&lt;name&gt;/STYLE.md</code> (like lemo-opuscar) adds every style in it; any other repo becomes one format, and Claude reads its README to learn how to use it.</p>
  <div class="row"><input class="t" id="gh" placeholder="https://github.com/owner/repo"><button class="btn acc" id="addB" style="flex:0 0 auto">Add</button></div>
+ <div class="or">or import a .zip (a skill or prompt pack, a style library, a template)</div>
+ <div class="drop" id="zDrop">Drop a .zip here, or click to choose<input type="file" id="zF" accept=".zip" hidden></div>
  <div class="err" id="addE"></div>
  <h3>Sources</h3><div id="srcList"></div>
 </div></div>
@@ -97,15 +134,52 @@ details.br{margin-top:10px;font-size:13px}details.br pre{white-space:pre-wrap;ba
 <script>
 const $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const api = async (u, o = {}) => { const r = await fetch(u, { headers: { 'content-type': 'application/json' }, ...o, body: o.body ? JSON.stringify(o.body) : undefined }); const j = await r.json(); if (!r.ok) throw new Error(j.error || 'Request failed'); return j; };
-let F = [], SRC = [], cat = 'All', sel = null, PJ = [], curP = null, logSince = 0, pollT = null;
+let TIERS = [], DEFT = 'balanced', F = [], SRC = [], cat = 'All', sel = null, PJ = [], curP = null, logSince = 0, pollT = null;
+
+const tierHint = { economy: 'cheapest; fine for simple formats', balanced: 'good quality at about half the cost of Best', best: 'strongest model, highest cost' };
+const tierSel = id => `<label class="f">Cost / quality</label><select class="t" id="${id}">${TIERS.map(t => `<option value="${t.id}" ${t.id === DEFT ? 'selected' : ''}>${esc(t.label)} · ${esc(t.model)}, ${esc(t.effort)} effort${t.maxBudgetUsd > 0 ? `, stops at $${t.maxBudgetUsd}` : ', no cap'} (${tierHint[t.id] || ''})</option>`).join('')}</select>`;
+
+// ---------------- voice picker (ElevenLabs + free edge-tts)
+let VOICES = null;
+const getVoices = async () => VOICES || (VOICES = await api('/api/voices').catch(() => ({ voices: [], note: 'Could not load voices.' })));
+function voicePicker(pre, langSel) {
+  const box = `<label class="f">Voice</label><div class="vpick"><select class="t" id="${pre}Vs"><option>Loading voices…</option></select>
+    <button type="button" class="btn ghost sm" id="${pre}Vp">▶ Preview</button></div>
+    <input class="t" id="${pre}Vid" placeholder="ElevenLabs voice ID (from your ElevenLabs account)" style="margin-top:6px" hidden>
+    <audio id="${pre}Va" controls hidden></audio><div class="vnote" id="${pre}Vn"></div>`;
+  setTimeout(async () => {
+    const V = await getVoices(), sel = $('#' + pre + 'Vs'); if (!sel) return;
+    const groups = [...new Set(V.voices.map(v => v.group))];
+    sel.innerHTML = groups.map(g => `<optgroup label="${esc(g)}">${V.voices.map((v, i) => v.group === g ? `<option value="${i}">${esc(v.name)} · ${esc(v.gender)}${v.desc ? ', ' + esc(v.desc) : ''}</option>` : '').join('')}</optgroup>`).join('')
+      + (V.elevenlabs ? '<optgroup label="Other"><option value="custom">Custom ElevenLabs voice ID…</option></optgroup>' : '');
+    const last = JSON.parse(localStorage.getItem('voice') || 'null'), lang = () => ($(langSel)?.value || '').toLowerCase();
+    let idx = last ? V.voices.findIndex(v => v.id === last.id) : -1;
+    if (idx < 0) idx = V.voices.findIndex(v => v.mine);
+    if (idx < 0) idx = V.voices.findIndex(v => v.provider === 'elevenlabs' && v.name === 'Adam'); if (idx < 0) idx = V.voices.findIndex(v => lang().startsWith('nep') ? v.id === 'ne-NP-SagarNeural' : true);
+    if (last && last.provider === 'elevenlabs' && idx < 0 && V.elevenlabs) { sel.value = 'custom'; $('#' + pre + 'Vid').hidden = false; $('#' + pre + 'Vid').value = last.id; } else sel.value = String(Math.max(idx, 0));
+    $('#' + pre + 'Vn').textContent = V.note || '';
+    sel.onchange = () => { $('#' + pre + 'Vid').hidden = sel.value !== 'custom'; $('#' + pre + 'Va').hidden = true; };
+    $('#' + pre + 'Vp').onclick = async () => {
+      const v = pickedVoice(pre); if (!v) return; const b = $('#' + pre + 'Vp'); b.disabled = true; b.textContent = 'Making sample…';
+      try { const r = await api('/api/voice-preview', { method: 'POST', body: { ...v, language: $(langSel)?.value } }); const a = $('#' + pre + 'Va'); a.src = r.url; a.hidden = false; a.play(); $('#' + pre + 'Vn').textContent = r.note || VOICES.note || ''; }
+      catch (e) { $('#' + pre + 'Vn').textContent = e.message; } finally { b.disabled = false; b.textContent = '▶ Preview'; }
+    };
+  });
+  return box;
+}
+function pickedVoice(pre) {
+  const sel = $('#' + pre + 'Vs'); if (!sel || !VOICES) return null;
+  const v = sel.value === 'custom' ? { provider: 'elevenlabs', id: $('#' + pre + 'Vid').value.trim(), name: 'custom' } : VOICES.voices[+sel.value];
+  if (!v?.id) return null; const out = { provider: v.provider, id: v.id, name: v.name }; localStorage.setItem('voice', JSON.stringify(out)); return out;
+}
 
 // ---------------- tabs
-function tab(w) { $('#vF').hidden = w !== 'F'; $('#vP').hidden = w !== 'P'; $('#tabF').classList.toggle('on', w === 'F'); $('#tabP').classList.toggle('on', w === 'P'); if (w === 'P') loadProjects(); location.hash = w === 'P' ? 'projects' : ''; }
-$('#tabF').onclick = () => tab('F'); $('#tabP').onclick = () => tab('P');
+function tab(w) { for (const k of ['F', 'S', 'P']) { $('#v' + k).hidden = w !== k; $('#tab' + k).classList.toggle('on', w === k); } $('#tray').hidden = w !== 'F' || !MIX.length; if (w === 'P') loadProjects(); if (w === 'S') loadScripts(); location.hash = { P: 'projects', S: 'scripts', F: '' }[w]; }
+$('#tabF').onclick = () => tab('F'); $('#tabP').onclick = () => tab('P'); $('#tabS').onclick = () => tab('S');
 
 // ---------------- formats
 async function loadFormats() {
-  const j = await api('/api/formats'); F = j.formats; SRC = j.sources;
+  const j = await api('/api/formats'); F = j.formats; SRC = j.sources; TIERS = j.tiers || []; DEFT = j.defaultTier || 'balanced';
   $('#srcSel').innerHTML = `<option value="">All sources (${F.length})</option>` + SRC.map(s => `<option value="${s.id}">${esc(s.name)} (${F.filter(f => f.source === s.id).length})</option>`).join('');
   drawCats(); drawGrid(); drawSources();
 }
@@ -121,52 +195,202 @@ function drawCats() {
 }
 function drawGrid() {
   const list = filtered();
-  $('#grid').innerHTML = list.length ? list.map(f => `<div class="card ${sel && sel.id === f.id ? 'sel' : ''}" data-id="${esc(f.id)}">
-    <div class="thumb" style="${f.poster ? `background-image:url('${f.poster}')` : ''}">${f.poster ? '' : `<div class="ph">${esc(f.name.toUpperCase())}</div>`}${f.source !== 'lemo' ? `<span class="tag">${esc(f.sourceName)}</span>` : ''}</div>
-    <div class="b"><h3>${esc(f.name)}</h3><div class="cat">${esc(f.category)}</div><p>${esc(f.line)}</p>${f.needs?.includes('image-generation') ? '<div class="warn">Needs an image generator</div>' : ''}</div></div>`).join('')
+  $('#grid').innerHTML = list.length ? list.map(f => `<div class="card ${sel && sel.id === f.id ? 'sel' : ''} ${MIX.includes(f.id) ? 'inmix' : ''}" data-id="${esc(f.id)}"><button class="mixb ${MIX.includes(f.id) ? 'on' : ''}" data-mix="${esc(f.id)}" title="Add to your format mix">${MIX.includes(f.id) ? '✓ In mix' : '+ Mix'}</button>
+    <div class="thumb ${f.posterTall ? 'tall' : ''}" style="${f.poster ? `background-image:url('${f.poster}')` : ''}">${f.poster ? '' : `<div class="ph">${esc(f.name.toUpperCase())}</div>`}${f.source !== 'lemo' ? `<span class="tag">${esc(f.sourceName)}</span>` : ''}</div>
+    <div class="b"><h3>${esc(f.name)}</h3><div class="cat">${esc(f.category)}</div><p>${esc(f.line)}</p>${f.needs?.includes('image-generation') ? '<div class="warn">Needs an image generator</div>' : ''}${f.needs?.includes('higgsfield') ? '<div class="warn">AI generation · uses Higgsfield credits</div>' : ''}</div></div>`).join('')
     : '<div class="empty">No formats match.</div>';
-  $('#grid').querySelectorAll('.card').forEach(el => el.onclick = () => openFormat(F.find(f => f.id === el.dataset.id)));
+  $('#grid').querySelectorAll('.card').forEach(el => el.onclick = e => { if (e.target.closest('[data-mix]')) return; openFormat([F.find(f => f.id === el.dataset.id)]); });
+  $('#grid').querySelectorAll('[data-mix]').forEach(b => b.onclick = () => toggleMix(b.dataset.mix));
+  drawTray();
 }
+// ---------------- format mix: pick several formats, one video decides per scene which fits
+let MIX = JSON.parse(localStorage.getItem('mix') || '[]');
+function toggleMix(id) { MIX = MIX.includes(id) ? MIX.filter(x => x !== id) : [...MIX, id].slice(-6); localStorage.setItem('mix', JSON.stringify(MIX)); drawGrid(); }
+function drawTray() {
+  MIX = MIX.filter(id => F.some(f => f.id === id)); const t = $('#tray'); t.hidden = !MIX.length || $('#vF').hidden; if (!MIX.length) return;
+  t.innerHTML = `<b style="margin-right:4px">Your mix</b>${MIX.map(id => `<span class="m">${esc(F.find(f => f.id === id).name)}<button data-x="${esc(id)}" title="Remove">×</button></span>`).join('')}
+    <button class="btn acc sm" id="mixGo">Make a video with ${MIX.length === 1 ? 'this' : `these ${MIX.length}`} →</button><button class="btn sm" style="background:none;border-color:#6b5f57" id="mixClr">Clear</button>`;
+  t.querySelectorAll('[data-x]').forEach(b => b.onclick = () => toggleMix(b.dataset.x));
+  $('#mixGo').onclick = () => openFormat(MIX.map(id => F.find(f => f.id === id)));
+  $('#mixClr').onclick = () => { MIX = []; localStorage.setItem('mix', '[]'); drawGrid(); };
+}
+const genBox = (pre, show) => `<div class="gen" id="${pre}Gen" ${show ? '' : 'hidden'}><b>AI generation (Higgsfield)</b><br>A format here generates images and video with Higgsfield, which costs credits (about 70 for a 10 s clip, under 1 for an image).
+   <div class="row" style="margin-top:6px;align-items:center"><label style="flex:0 0 auto">Credits this job may spend</label><input class="t" type="number" min="0" step="10" id="${pre}Cr" value="${localStorage.getItem('genCredits') || 0}" style="max-width:130px"></div>
+   <small style="color:var(--soft)">0 = generate nothing: Claude builds those scenes itself and writes ready-to-run Higgsfield prompts into GENERATIONS.md.</small></div>`;
 $('#q').oninput = drawGrid; $('#srcSel').onchange = () => { drawCats(); drawGrid(); };
 
-function openFormat(f) {
-  sel = f; drawGrid();
-  $('#din').innerHTML = `${f.poster ? `<img class="hero" src="${f.poster}">` : ''}
+function openFormat(list) {
+  const f = list[0], many = list.length > 1, needsGen = list.some(x => x.needs?.includes('higgsfield'));
+  sel = many ? null : f; drawGrid();
+  $('#din').innerHTML = (many ? `<h2 style="margin-top:4px">Mix of ${list.length} formats</h2><div class="mixlist">${list.map(x => `<span>${esc(x.name)}</span>`).join('')}</div>
+     <p style="color:var(--soft)">Claude reads your script, decides scene by scene which of these formats serves the use case best (written to FORMAT_PLAN.md), and cuts them into one film with one palette, voice and music.</p>`
+   : `${f.poster ? `<img class="hero ${f.posterTall ? 'tall' : ''}" src="${f.poster}">` : ''}
    <h2>${esc(f.name)}</h2><div class="cat" style="color:var(--soft)">${esc(f.category)} · ${esc(f.sourceName)}</div>
    <p>${esc(f.line)}</p><div class="uses">${(f.uses || []).map(u => `<span>${esc(u)}</span>`).join('')}</div>
    ${f.preview ? `<a href="${esc(f.preview)}" target="_blank" rel="noopener">Watch the demo / open the repo ↗</a>` : ''}
-   ${f.needs?.includes('image-generation') ? '<p class="warn">This style draws with an image generator (e.g. Codex CLI). Without one the job will fail.</p>' : ''}
+   <div style="margin-top:8px"><button class="btn ghost sm" id="addMix">${MIX.includes(f.id) ? '✓ In your mix' : '+ Add to mix'}</button> <small style="color:var(--soft)">pick several formats to combine them in one video</small></div>`) + `
+   ${list.some(x => x.needs?.includes('image-generation')) ? '<p class="warn">A style here draws with an image generator (e.g. Codex CLI). Without one the job will fail.</p>' : ''}
    <hr style="border:0;border-top:1px solid var(--line);margin:18px 0 4px">
    <label class="f">Title</label><input class="t" id="fT" placeholder="e.g. Teardown AI launch">
    <label class="f">Script or topic</label><textarea class="t" id="fS" placeholder="Paste the full script (scenes, voice-over, on-screen text), or describe the video you want."></textarea>
+   <label class="f">Script references <span style="font-weight:400;color:var(--soft)">(optional · up to 5 links)</span></label>
+   <textarea class="t" id="fR" style="min-height:70px" placeholder="https://www.instagram.com/reel/…&#10;https://youtube.com/shorts/…"></textarea>
+   <div class="vnote" id="fRn">Paste videos whose script you like. The studio downloads and transcribes them, Claude works out their recipe (hook, beats, rhythm, tone, call to action) and writes an original script in that style about your topic above. Not the same words, the same feel.</div>
    <label class="f">Sizes</label><div class="toggle"><label><input type="checkbox" id="s169" checked> 16:9 (YouTube, web)</label><label><input type="checkbox" id="s916" checked> 9:16 (Reels, Shorts, TikTok)</label></div>
    <div class="row"><div><label class="f">Length</label><select class="t" id="fD"><option>15</option><option>30</option><option>45</option><option selected>60</option><option>90</option><option>120</option></select></div>
    <div><label class="f">Language</label><input class="t" id="fL" value="English"></div></div>
    <label class="f">Sound</label><div class="toggle"><label><input type="checkbox" id="fV" checked> Voice-over</label><label><input type="checkbox" id="fC" checked> Burned-in subtitles</label></div>
+   ${voicePicker('f', '#fL')}
+   ${tierSel('fTier')}
+   ${genBox('f', needsGen)}
    <label class="f">Notes (optional)</label><textarea class="t" id="fN" style="min-height:80px" placeholder="Brand colours, URL to show, voice (male/female), things that must appear…"></textarea>
    <div style="margin-top:16px;display:flex;gap:10px;align-items:center"><button class="btn acc" id="gen">Generate video</button><span style="color:var(--soft);font-size:13px">Runs Claude Code in the background, usually 20–60 min.</span></div>
    <div class="err" id="genE"></div>`;
   $('#drawer').classList.add('open');
+  $('#fR').oninput = () => { const n = $('#fR').value.split(/\s+/).filter(x => /^https?:\/\//.test(x)).length;
+    $('#fS').placeholder = n ? 'What is YOUR video about? Topic, facts, offer, names, call to action: the script is written from this in the style of your references.' : 'Paste the full script (scenes, voice-over, on-screen text), or describe the video you want.'; };
+  if (PENDING) { $('#fT').value = PENDING.title; $('#fS').value = PENDING.script; $('#fL').value = PENDING.language || 'English'; if (PENDING.duration) $('#fD').value = PENDING.duration; PENDING = null; }
+  if ($('#addMix')) $('#addMix').onclick = () => { toggleMix(f.id); $('#addMix').textContent = MIX.includes(f.id) ? '✓ In your mix' : '+ Add to mix'; };
   $('#gen').onclick = async () => {
     const sizes = [$('#s169').checked && '16:9', $('#s916').checked && '9:16'].filter(Boolean);
     $('#gen').disabled = true; $('#genE').textContent = '';
     try {
-      const j = await api('/api/jobs', { method: 'POST', body: { formatId: f.id, title: $('#fT').value, script: $('#fS').value, sizes, duration: $('#fD').value, language: $('#fL').value, voice: $('#fV').checked, subtitles: $('#fC').checked, notes: $('#fN').value } });
+      const j = await api('/api/jobs', { method: 'POST', body: { formatIds: list.map(x => x.id), scriptRefs: $('#fR').value, genCredits: needsGen ? +$('#fCr').value || 0 : 0, title: $('#fT').value, script: $('#fS').value, sizes, duration: $('#fD').value, language: $('#fL').value, voice: $('#fV').checked, subtitles: $('#fC').checked, notes: $('#fN').value, tier: $('#fTier').value, voiceChoice: $('#fV').checked ? pickedVoice('f') : null } });
+      if (needsGen) localStorage.setItem('genCredits', $('#fCr').value);
       $('#drawer').classList.remove('open'); curP = j.slug; tab('P');
     } catch (e) { $('#genE').textContent = e.message; } finally { $('#gen').disabled = false; }
   };
 }
 $('#dx').onclick = () => { $('#drawer').classList.remove('open'); sel = null; drawGrid(); };
 
+
+// ---------------- clone a video
+let upId = null;
+function openClone() {
+  sel = null; drawGrid(); upId = null;
+  const opts = F.map(f => `<option value="${esc(f.id)}">${esc(f.name)} · ${esc(f.sourceName)}</option>`).join('');
+  $('#din').innerHTML = `<h2 style="margin-top:4px">Clone a video</h2>
+   <p style="color:var(--soft);margin-top:4px">Give it any video (TikTok, Reels, Shorts, YouTube, X, Vimeo, any site yt-dlp supports, or a file). The studio downloads it, splits it into shots, frames and a transcript, then Claude remakes it beat for beat about <b>your</b> subject: same hook, pacing, captions and look, with new visuals, voice and music.</p>
+   <label class="f">Reference video link</label><input class="t" id="cU" placeholder="https://www.instagram.com/reel/…  or  https://youtu.be/…">
+   <div class="or">or</div>
+   <div class="drop" id="cDrop">Drop a video file here, or click to choose<input type="file" id="cF" accept="video/*" hidden></div>
+   <label class="f">What is your version about?</label><textarea class="t" id="cC" style="min-height:130px" placeholder="e.g. Same format, but ranking the 5 best Nepali cricket moments of 2026. Or: swap the product for Teardown (teardown.rahaar.com), keep the hook and the end card."></textarea>
+   <label class="f">Keep from the reference</label><div class="toggle">
+    ${['structure + beats', 'pacing + cut timing', 'hook formula', 'caption style', 'colours + look', 'music feel', 'call to action'].map(k => `<label><input type="checkbox" class="cK" value="${k}" checked> ${k}</label>`).join('')}</div>
+   <label class="f">Look</label><select class="t" id="cFmt"><option value="">Match the reference's own look (HyperFrames)</option>${MIX.length ? `<option value="mix" selected>My mix: ${esc(MIX.map(id => F.find(f => f.id === id)?.name).join(' + '))}</option>` : ''}${opts}</select>
+   ${genBox('c', false)}
+   <label class="f">Sizes</label><div class="toggle"><label><input type="checkbox" id="c916" checked> 9:16</label><label><input type="checkbox" id="c169"> 16:9</label><label><input type="checkbox" id="cM"> same as reference</label></div>
+   <div class="row"><div><label class="f">Length</label><select class="t" id="cD"><option value="match" selected>Same as reference</option><option>15</option><option>30</option><option>45</option><option>60</option><option>90</option></select></div>
+   <div><label class="f">Language</label><input class="t" id="cL" value="English"></div></div>
+   <label class="f">Sound</label><div class="toggle"><label><input type="checkbox" id="cV" checked> Voice-over</label><label><input type="checkbox" id="cS" checked> Burned-in subtitles</label><label><input type="checkbox" id="cR"> The reference footage is mine (may reuse clips)</label></div>
+   ${voicePicker('c', '#cL')}
+   ${tierSel('cTier')}
+   <label class="f">Title (optional)</label><input class="t" id="cT" placeholder="e.g. Cricket ranking clone">
+   <label class="f">Notes (optional)</label><textarea class="t" id="cN" style="min-height:70px" placeholder="Brand colours, URL, voice (male/female), assets to use…"></textarea>
+   <div style="margin-top:16px;display:flex;gap:10px;align-items:center"><button class="btn acc" id="cGo">Clone it</button><span style="color:var(--soft);font-size:13px" id="cMsg">Breakdown takes a minute, the clone 20–60 min.</span></div>
+   <div class="err" id="cE"></div>
+   <ol class="steps"><li>Download + shot detection + keyframes + contact sheets</li><li>Claude writes REFERENCE_ANALYSIS.md (hook, beats, pacing, captions)</li><li>CLONE_PLAN.md maps every shot to yours</li><li>Builds, renders, compares against the reference, delivers</li></ol>`;
+  $('#drawer').classList.add('open');
+  const cNeeds = () => { const v = $('#cFmt').value, ids = v === 'mix' ? MIX : v ? [v] : []; $('#cGen').hidden = !ids.some(id => F.find(f => f.id === id)?.needs?.includes('higgsfield')); };
+  $('#cFmt').onchange = cNeeds; cNeeds();
+  const drop = $('#cDrop'), pick = $('#cF');
+  const upload = async file => {
+    drop.classList.add('on'); drop.textContent = `Uploading ${file.name} (${(file.size / 1e6).toFixed(1)} MB)…`; upId = null;
+    try {
+      const r = await fetch('/api/upload', { method: 'POST', headers: { 'x-filename': file.name }, body: file }); const j = await r.json();
+      if (!r.ok) throw new Error(j.error); upId = j.upload; drop.textContent = `✓ ${file.name}`; $('#cU').value = '';
+    } catch (e) { drop.classList.remove('on'); drop.textContent = 'Upload failed: ' + e.message; }
+  };
+  drop.onclick = () => pick.click(); pick.onchange = () => pick.files[0] && upload(pick.files[0]);
+  drop.ondragover = e => { e.preventDefault(); drop.classList.add('on'); }; drop.ondragleave = () => !upId && drop.classList.remove('on');
+  drop.ondrop = e => { e.preventDefault(); const f = e.dataTransfer.files[0]; if (f) upload(f); };
+  $('#cGo').onclick = async () => {
+    const sizes = [$('#c916').checked && '9:16', $('#c169').checked && '16:9', $('#cM').checked && 'match'].filter(Boolean);
+    $('#cGo').disabled = true; $('#cE').textContent = '';
+    try {
+      const j = await api('/api/clone', { method: 'POST', body: { url: upId ? '' : $('#cU').value, upload: upId, change: $('#cC').value, keep: [...document.querySelectorAll('.cK:checked')].map(x => x.value),
+        formatIds: $('#cFmt').value === 'mix' ? MIX : ($('#cFmt').value ? [$('#cFmt').value] : []), genCredits: +($('#cCr')?.value || 0), sizes, duration: $('#cD').value, language: $('#cL').value, voice: $('#cV').checked, subtitles: $('#cS').checked, reuseFootage: $('#cR').checked, title: $('#cT').value, notes: $('#cN').value, tier: $('#cTier').value, voiceChoice: $('#cV').checked ? pickedVoice('c') : null } });
+      $('#drawer').classList.remove('open'); curP = j.slug; tab('P');
+    } catch (e) { $('#cE').textContent = e.message; } finally { $('#cGo').disabled = false; }
+  };
+}
+$('#openClone').onclick = openClone;
+
+// ---------------- script writer (references → original script, no video)
+let SJ = [], curS = null, sPoll = null, PENDING = null;
+const toast = t => { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.append(d); setTimeout(() => d.remove(), 4500); };
+let STYLES = [];
+async function loadStyles() {
+  STYLES = (await api('/api/script-styles')).styles; const sel = $('#sSt'), cur = sel.value;
+  sel.innerHTML = '<option value="">New references: paste links below</option>' + (STYLES.length ? `<optgroup label="Saved styles (instant: no download, no transcription)">${STYLES.map(x => `<option value="${esc(x.id)}">${esc(x.name)} · ${x.refs?.length || 0} refs${x.language ? ' · ' + esc(x.language) : ''}</option>`).join('')}</optgroup>` : '');
+  sel.value = STYLES.some(x => x.id === cur) ? cur : ''; styleUI();
+}
+function styleUI() {
+  const st = STYLES.find(x => x.id === $('#sSt').value);
+  $('#sRBox').hidden = !!st; $('#sStDel').hidden = !st;
+  $('#sStN').textContent = st ? `Learned from: ${(st.refs || []).join('  ')}. Writing starts straight away, usually 2–3 minutes.` : (STYLES.length ? '' : 'Tip: when a script is done, press "Save this style" to reuse its references instantly next time.');
+}
+$('#sSt').onchange = styleUI;
+$('#sStDel').onclick = async () => { const st = STYLES.find(x => x.id === $('#sSt').value); if (st && confirm(`Delete the saved style "${st.name}"? Scripts already written stay.`)) { await api(`/api/script-styles/${st.id}`, { method: 'DELETE' }); $('#sSt').value = ''; loadStyles(); } };
+async function loadScripts() {
+  if (!STYLES.length && !loadScripts.once) { loadScripts.once = 1; loadStyles(); }
+  if (!$('#sTier')) { $('#sTierBox').innerHTML = tierSel('sTier'); if ([...$('#sTier').options].some(o => o.value === 'economy')) $('#sTier').value = 'economy'; }
+  SJ = (await api('/api/projects')).projects.filter(p => p.kind === 'script');
+  $('#slist').innerHTML = SJ.length ? SJ.map(p => `<div class="pitem ${p.slug === curS ? 'sel' : ''}" data-s="${p.slug}"><div><b>${esc(p.title.replace(/^Script: /, ''))}</b><span class="st ${p.status}">${['running', 'preparing'].includes(p.status) ? '<span class="spin"></span>' : ''}${p.status}</span> <small>${new Date(p.updatedAt).toLocaleString()}${p.cost != null ? ` · $${p.cost.toFixed(2)}` : ''}</small></div></div>`).join('') : '<div class="empty" style="padding:16px">No scripts yet.</div>';
+  $('#slist').querySelectorAll('.pitem').forEach(el => el.onclick = () => { curS = el.dataset.s; loadScripts(); });
+  if (curS) showScript(SJ.find(p => p.slug === curS));
+}
+async function showScript(p) {
+  if (!p) return;
+  const [L, S] = await Promise.all([api(`/api/projects/${p.slug}/log?since=0`), api(`/api/projects/${p.slug}/script`)]), run = L.running, K = L.peek;
+  const firstOpen = K ? K.phases.findIndex(x => !x.done) : -1;
+  $('#sdet').innerHTML = `<div class="panel"><div style="display:flex;align-items:center;gap:10px"><h2 style="margin:0;flex:1">${esc(p.title.replace(/^Script: /, ''))}</h2><span class="st ${p.status}">${p.status}</span>
+      ${run ? '<button class="btn ghost sm" id="sCancel">Cancel</button>' : ''}${!run && ['stopped', 'failed', 'cancelled'].includes(p.status) && p.canContinue ? '<button class="btn acc sm" id="sCont">Continue</button>' : ''}</div>
+    <div class="phases" style="margin-top:8px">${K.phases.map((x, i) => `<span class="${x.done ? 'ok' : (run && i === firstOpen ? 'cur' : '')}">${x.done ? '✓ ' : ''}${x.name}</span>`).join('')}</div>
+    ${run && K.now ? `<div class="doing"><b>Now:</b> ${esc(K.now)}${K.nowTool ? `<small>› ${esc(K.nowTool)}</small>` : ''}</div>` : ''}
+    ${S.script ? `<div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 8px"><button class="btn acc sm" id="sVid">Make a video from this script →</button><button class="btn ghost sm" id="sCopy">Copy voice-over</button><button class="btn ghost sm" id="sCopyAll">Copy full script</button></div>
+      ${!run && S.style ? (p.savedStyle ? `<div class="vnote">✓ Style saved: pick it under <b>Style</b> to write more scripts like this instantly.</div>`
+        : `<div class="gen" style="background:#E4F1EF;border-color:#b9dcd8"><b>Reuse these references later?</b> Save the style and future scripts skip the download, transcription and analysis.
+           <div class="row" style="margin-top:6px"><input class="t" id="sSvN" value="${esc(p.title.replace(/^Script: /, '').slice(0, 50))}"><button class="btn acc sm" id="sSv" style="flex:0 0 auto">Save this style</button></div></div>`) : ''}
+      <div class="scr">${esc(S.script)}</div>
+      ${S.style ? `<details class="br"><summary>The style recipe it found (SCRIPT_STYLE.md)</summary><pre>${esc(S.style)}</pre></details>` : ''}
+      ${!run && p.canRevise ? `<label class="f">Ask for a change</label><textarea class="t" id="sRev" style="min-height:60px" placeholder="e.g. make the hook funnier, shorter sentences, use more English words, add the price…"></textarea><button class="btn acc sm" id="sRevB" style="margin-top:8px">Revise script</button><div class="err" id="sRevE"></div>` : ''}`
+      : `<p style="color:var(--soft)">${run || ['starting', 'preparing'].includes(p.status) ? 'Working on it… the script appears here when it is written.' : 'No script yet.'}</p>`}
+    ${L.usage?.calls ? `<div style="color:var(--soft);font-size:12px;margin-top:8px">$${(L.usage.reportedCost ?? L.usage.cost).toFixed(2)} at API prices · ${Object.keys(L.usage.models).join(', ')}</div>` : ''}
+    ${L.log.length ? `<details class="br"><summary>Activity</summary><div class="log">${L.log.map(fmt).join('')}</div></details>` : ''}</div>`;
+  const b = S.brief || {};
+  if ($('#sVid')) $('#sVid').onclick = () => { PENDING = { title: p.title.replace(/^Script: /, ''), script: (S.text || S.script) + (b.topic ? `\n\n(Topic and facts: ${b.topic})` : ''), language: b.language, duration: b.duration }; tab('F'); toast('Script ready: pick a format (or + Mix several) and it is filled into the form.'); };
+  if ($('#sSv')) $('#sSv').onclick = async () => { try { const r = await api(`/api/projects/${p.slug}/save-style`, { method: 'POST', body: { name: $('#sSvN').value } }); toast(`Saved style "${r.name}"`); await loadStyles(); $('#sSt').value = r.id; styleUI(); loadScripts(); } catch (e) { alert(e.message); } };
+  if ($('#sCopy')) $('#sCopy').onclick = () => { navigator.clipboard.writeText(S.text || S.script); toast('Voice-over copied'); };
+  if ($('#sCopyAll')) $('#sCopyAll').onclick = () => { navigator.clipboard.writeText(S.script); toast('Script copied'); };
+  if ($('#sRevB')) $('#sRevB').onclick = async () => { try { await api(`/api/projects/${p.slug}/revise`, { method: 'POST', body: { note: $('#sRev').value } }); loadScripts(); } catch (e) { $('#sRevE').textContent = e.message; } };
+  if ($('#sCont')) $('#sCont').onclick = async () => { $('#sCont').disabled = true; try { await api(`/api/projects/${p.slug}/continue`, { method: 'POST' }); loadScripts(); } catch (e) { alert(e.message); } };
+  if ($('#sCancel')) $('#sCancel').onclick = async () => { if (confirm('Stop writing this script?')) { await api(`/api/projects/${p.slug}/cancel`, { method: 'POST' }); loadScripts(); } };
+  clearTimeout(sPoll); if (run || ['starting', 'preparing'].includes(p.status)) sPoll = setTimeout(() => { if (!$('#vS').hidden && curS === p.slug && !document.querySelector('#sRev:focus') && !document.querySelector('#sdet details[open]')) loadScripts(); }, 4000);
+}
+$('#sGo').onclick = async () => {
+  $('#sGo').disabled = true; $('#sE').textContent = '';
+  try { const j = await api('/api/scripts', { method: 'POST', body: { styleId: $('#sSt').value, scriptRefs: $('#sSt').value ? '' : $('#sR').value, topic: $('#sT').value, language: $('#sL').value, duration: $('#sD').value, tone: $('#sN').value, tier: $('#sTier').value } }); curS = j.slug; loadScripts(); }
+  catch (e) { $('#sE').textContent = e.message; } finally { $('#sGo').disabled = false; }
+};
+
 // ---------------- sources
 $('#openAdd').onclick = () => { $('#addM').classList.add('open'); $('#gh').focus(); };
 $('#ax').onclick = () => $('#addM').classList.remove('open');
 function drawSources() {
-  $('#srcList').innerHTML = SRC.map(s => `<div class="src"><div style="flex:1"><b>${esc(s.name)}${s.builtIn ? ' <small>(built in)</small>' : ''}</b><small>${esc(s.url)} · ${F.filter(f => f.source === s.id).length} formats</small></div>
-    <button class="btn ghost sm" data-u="${s.id}">Update</button>${s.builtIn ? '' : `<button class="btn ghost sm" data-r="${s.id}">Remove</button>`}</div>`).join('');
+  $('#srcList').innerHTML = SRC.map(s => `<div class="src"><div style="flex:1"><b>${esc(s.name)}${s.builtIn ? ' <small>(built in)</small>' : ''}</b><small>${esc(s.url || (s.local ? 'imported from a zip' : ''))} · ${F.filter(f => f.source === s.id).length} formats</small></div>
+    ${s.local ? '' : `<button class="btn ghost sm" data-u="${s.id}">Update</button>`}${s.builtIn ? '' : `<button class="btn ghost sm" data-r="${s.id}">Remove</button>`}</div>`).join('');
   $('#srcList').querySelectorAll('[data-u]').forEach(b => b.onclick = async () => { b.disabled = true; b.textContent = 'Updating…'; try { await api(`/api/sources/${b.dataset.u}/update`, { method: 'POST' }); await loadFormats(); } catch (e) { alert(e.message); } });
   $('#srcList').querySelectorAll('[data-r]').forEach(b => b.onclick = async () => { if (!confirm('Remove this format source? Its cloned files are deleted; projects made with it stay.')) return; await api(`/api/sources/${b.dataset.r}`, { method: 'DELETE' }); await loadFormats(); });
 }
+$('#zDrop').onclick = () => $('#zF').click();
+const importZip = async file => {
+  const d = $('#zDrop'); d.textContent = `Importing ${file.name}…`; $('#addE').textContent = '';
+  try { const r = await fetch('/api/sources/zip', { method: 'POST', headers: { 'x-filename': file.name }, body: file }); const j = await r.json(); if (!r.ok) throw new Error(j.error); d.textContent = `✓ Added ${j.source.name}`; await loadFormats(); }
+  catch (e) { d.textContent = 'Drop a .zip here, or click to choose'; $('#addE').textContent = e.message; }
+};
+$('#zF').onchange = () => $('#zF').files[0] && importZip($('#zF').files[0]);
+$('#zDrop').ondragover = e => e.preventDefault(); $('#zDrop').ondrop = e => { e.preventDefault(); const f = e.dataTransfer.files[0]; if (f) importZip(f); };
 $('#addB').onclick = async () => {
   $('#addB').disabled = true; $('#addB').textContent = 'Cloning…'; $('#addE').textContent = '';
   try { await api('/api/sources', { method: 'POST', body: { url: $('#gh').value } }); $('#gh').value = ''; await loadFormats(); }
@@ -175,10 +399,10 @@ $('#addB').onclick = async () => {
 
 // ---------------- projects
 async function loadProjects() {
-  PJ = (await api('/api/projects')).projects;
-  const n = PJ.filter(p => p.status === 'running' || p.status === 'starting').length; $('#runN').hidden = !n; $('#runN').textContent = n;
+  PJ = (await api('/api/projects')).projects.filter(p => p.kind !== 'script');
+  const n = PJ.filter(p => ['running', 'starting', 'preparing'].includes(p.status)).length; $('#runN').hidden = !n; $('#runN').textContent = n;
   $('#plist').innerHTML = PJ.length ? PJ.map(p => `<div class="pitem ${p.slug === curP ? 'sel' : ''}" data-s="${p.slug}"><div class="pt" style="${p.poster ? `background-image:url('${p.poster}')` : ''}"></div>
-    <div><b>${esc(p.title)}</b><small>${esc(p.format || 'made outside the studio')}</small><br><span class="st ${p.status}">${p.status === 'running' ? '<span class="spin"></span>' : ''}${p.status}</span> <small>${new Date(p.updatedAt).toLocaleString()}${p.cost != null ? ` · $${p.cost.toFixed(2)}` : ''}</small></div></div>`).join('')
+    <div><b>${esc(p.title)}</b><small>${esc(p.format || 'made outside the studio')}${p.tier ? ' · ' + esc(p.tier) : ''}</small><br><span class="st ${p.status}">${['running', 'preparing'].includes(p.status) ? '<span class="spin"></span>' : ''}${p.status}</span> <small>${new Date(p.updatedAt).toLocaleString()}${p.cost != null ? ` · $${p.cost.toFixed(2)}` : ''}</small></div></div>`).join('')
     : '<div class="empty">No projects yet.</div>';
   $('#plist').querySelectorAll('.pitem').forEach(el => el.onclick = () => { curP = el.dataset.s; logSince = 0; loadProjects(); });
   if (curP) showProject(PJ.find(p => p.slug === curP));
@@ -188,17 +412,17 @@ async function showProject(p) {
   const L = await api(`/api/projects/${p.slug}/log?since=0`);
   const run = L.running;
   $('#pdet').innerHTML = `<div class="panel"><div style="display:flex;align-items:center;gap:10px"><h2 style="margin:0;flex:1">${esc(p.title)}</h2><span class="st ${p.status}">${p.status}</span>
-     ${run ? '<button class="btn ghost sm" id="cancel">Cancel</button>' : ''}${!run && ['stopped','failed','cancelled'].includes(p.status) && p.canRevise ? '<button class="btn acc sm" id="cont">Continue job</button>' : ''}</div>
+     ${run ? '<button class="btn ghost sm" id="cancel">Cancel</button>' : ''}${!run && ['stopped','failed','cancelled'].includes(p.status) && p.canContinue ? '<button class="btn acc sm" id="cont">Continue job</button>' : ''}</div>
     <div class="path">${esc(p.path)}</div>${p.format ? `<div style="color:var(--soft);font-size:13px">Format: ${esc(p.format)}</div>` : ''}
     <div class="vids">${p.videos.map(v => `<figure><video controls preload="metadata" src="${v.url}"></video><figcaption>${esc(v.name)} · ${(v.size / 1e6).toFixed(1)} MB <a href="${v.url}" download>Download</a></figcaption></figure>`).join('') || (run ? '<p style="color:var(--soft)">Working on it… the videos appear here when they are rendered.</p>' : '')}</div>
     ${nowBlock(p, L, run)}
-    ${p.canRevise && !run ? `<label class="f">Ask for a change</label><textarea class="t" id="rev" style="min-height:70px" placeholder="e.g. make the end card hold 2 s longer, use a female voice, change the colour of…"></textarea><button class="btn acc sm" id="revB" style="margin-top:8px">Revise video</button><div class="err" id="revE"></div>` : ''}
+    ${p.canRevise && !run ? `<label class="f">Ask for a change</label><textarea class="t" id="rev" style="min-height:70px" placeholder="e.g. make the end card hold 2 s longer, use a female voice, change the colour of…"></textarea><div style="display:flex;gap:8px;align-items:center;margin-top:8px"><button class="btn acc sm" id="revB">Revise video</button><select class="t" id="revT" style="width:auto;padding:5px 8px;font-size:13px">${TIERS.map(t => `<option value="${t.id}" ${t.label === p.tier ? 'selected' : ''}>${esc(t.label)}</option>`).join('')}</select></div><div class="err" id="revE"></div>` : ''}
     ${L.log.length ? `<label class="f">Activity</label><div class="log" id="log">${L.log.map(fmt).join('')}</div>` : ''}</div>`;
   const lg = $('#log'); if (lg) lg.scrollTop = lg.scrollHeight;
   if ($('#cont')) $('#cont').onclick = async () => { $('#cont').disabled = true; try { await api(`/api/projects/${p.slug}/continue`, { method: 'POST' }); loadProjects(); } catch (e) { alert(e.message); } };
   if ($('#cancel')) $('#cancel').onclick = async () => { if (confirm('Stop this job?')) { await api(`/api/projects/${p.slug}/cancel`, { method: 'POST' }); loadProjects(); } };
-  if ($('#revB')) $('#revB').onclick = async () => { try { await api(`/api/projects/${p.slug}/revise`, { method: 'POST', body: { note: $('#rev').value } }); loadProjects(); } catch (e) { $('#revE').textContent = e.message; } };
-  clearTimeout(pollT); if (run || p.status === 'starting') pollT = setTimeout(() => { if (!$('#vP').hidden && curP === p.slug && !document.querySelector('#rev:focus') && !document.querySelector('details.br[open]')) loadProjects(); }, 4000);
+  if ($('#revB')) $('#revB').onclick = async () => { try { await api(`/api/projects/${p.slug}/revise`, { method: 'POST', body: { note: $('#rev').value, tier: $('#revT').value } }); loadProjects(); } catch (e) { $('#revE').textContent = e.message; } };
+  clearTimeout(pollT); if (run || p.status === 'starting' || p.status === 'preparing') pollT = setTimeout(() => { if (!$('#vP').hidden && curP === p.slug && !document.querySelector('#rev:focus') && !document.querySelector('details.br[open]')) loadProjects(); }, 4000);
 }
 const N = n => n >= 1e6 ? (n / 1e6).toFixed(2) + ' M' : n >= 1e3 ? (n / 1e3).toFixed(1) + ' k' : String(n);
 const ago = t => { const s = Math.max(0, (Date.now() - t) / 1000); return s < 60 ? Math.round(s) + ' s ago' : s < 3600 ? Math.round(s / 60) + ' min ago' : Math.round(s / 3600) + ' h ago'; };
@@ -226,7 +450,7 @@ function nowBlock(p, L, run) {
 const fmt = l => `<div class="${l.kind}">${l.kind === 'tool' ? '› ' : l.kind === 'err' ? '! ' : ''}${esc(l.text)}</div>`;
 
 loadFormats().catch(e => $('#grid').innerHTML = `<div class="empty">${esc(e.message)}</div>`);
-if (location.hash === '#projects') tab('P');
-setInterval(async () => { try { const n = (await api('/api/projects')).projects.filter(p => p.status === 'running').length; $('#runN').hidden = !n; $('#runN').textContent = n; } catch {} }, 15000);
+if (location.hash === '#projects') tab('P'); if (location.hash === '#scripts') loadFormats().then(() => tab('S'));
+setInterval(async () => { try { const n = (await api('/api/projects')).projects.filter(p => ['running', 'preparing'].includes(p.status)).length; $('#runN').hidden = !n; $('#runN').textContent = n; } catch {} }, 15000);
 </script>
 </body></html>

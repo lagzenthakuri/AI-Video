@@ -37,5 +37,52 @@
    "output": 20,
    "cacheRead": 0.2
   }
- }
+ },
+ "defaultTier": "balanced",
+ "tiers": {
+  "_note": "Per-job cost tiers shown in the form. model: sonnet|opus (aliases for the latest). effort: low|medium|high. maxBudgetUsd: hard stop per run (0 = none); a stopped job can be continued. autoCompactWindow: tokens (>=100000) at which the job's context is summarised, so later calls re-read less; omit for no cap.",
+  "economy": {
+   "label": "Economy",
+   "model": "sonnet",
+   "effort": "low",
+   "maxBudgetUsd": 3,
+   "autoCompactWindow": 150000
+  },
+  "balanced": {
+   "label": "Balanced",
+   "model": "sonnet",
+   "effort": "medium",
+   "maxBudgetUsd": 6,
+   "autoCompactWindow": 200000
+  },
+  "best": {
+   "label": "Best",
+   "model": "opus",
+   "effort": "high",
+   "maxBudgetUsd": 0
+  }
+ },
+ "leanMcp": true,
+ "_leanMcpNote": "true: jobs start with no MCP servers or claude.ai connectors (smaller context, faster start). Set false if a format needs one.",
+ "cookiesFromBrowser": "",
+ "_cookiesNote": "Clone downloads: if a link needs a login (private/age-gated Instagram, etc.), set to firefox, chrome, chromium, brave or edge and yt-dlp retries once with that browser's cookies. Empty = never use cookies.",
+ "whisperModel": "small",
+ "_whisperNote": "Transcripts of reference videos (studio/.venv faster-whisper, CPU). small = fast enough on this laptop; medium = better Nepali/Hindi but ~3x slower and ~1.5 GB.",
+ "myVoices": [
+  {
+   "name": "My female voice",
+   "id": "BTUIboFmihb87sfmikzP",
+   "gender": "female",
+   "fallback": "XrExE9yKIg1WjnnlVkGX",
+   "fallbackName": "Matilda"
+  },
+  {
+   "name": "My male voice",
+   "id": "VfsxF66VGZk4V1ei06Bi",
+   "gender": "male",
+   "fallback": "pNInz6obpgDQGcFmaJgB",
+   "fallbackName": "Adam"
+  }
+ ],
+ "_myVoicesNote": "Your chosen ElevenLabs voices, shown first in the picker. Voice Library voices need a paid ElevenLabs plan for API use; until then the stock 'fallback' voice speaks instead and the job says so."
 }
